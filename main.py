@@ -32,6 +32,8 @@ def main() -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
             fh.write(LINE + "\n")
+        # mkstemp creates 0600; make the published entry world-readable.
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, target)
     except BaseException:
         try:
